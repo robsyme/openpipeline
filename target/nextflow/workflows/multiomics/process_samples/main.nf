@@ -4015,6 +4015,8 @@ workflow run_wf {
       )
       | flatMap {id, state ->
         def outputDir = state.output
+        log.info "ROBDEBUG: state.output_types: ${state.output_types}"
+        log.info "ROBDEBUG: state.output_types.toUriString(): ${state.output_types.toUriString()}"
         def types = readCsv(state.output_types.toUriString())
         
         types.collect{ dat ->
